@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Girl 🎂💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#fff0f7);
+    overflow:hidden;
+    font-family:'Playfair Display',serif;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d94;
+    animation:float 8s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(.5);
+    }
+    100%{
+        transform:translateY(-100px) scale(1.2);
+    }
+}
+
+.instructions{
+    margin-bottom:40px;
+    color:#d63384;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.envelope{
+    position:relative;
+    width:340px;
+    height:220px;
+    cursor:pointer;
+}
+
+.envelope-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff85b3;
+    border-radius:10px;
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #ff5c9f;
+    transform-origin:top;
+    transition:.6s;
+    z-index:5;
+}
+
+.letter{
+    position:absolute;
+    left:20px;
+    bottom:10px;
+    width:300px;
+    height:180px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    overflow:auto;
+    text-align:center;
+    transition:.8s;
+    z-index:2;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.letter h2{
+    font-family:'Dancing Script',cursive;
+    color:#ff4d94;
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.letter p{
+    color:#555;
+    line-height:1.7;
+    font-size:.95rem;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translateY(-180px);
+    height:350px;
+    z-index:10;
+}
+
+::-webkit-scrollbar{
+    width:5px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff85b3;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="instructions" id="text">
+Tap the Envelope 💌
+</div>
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="envelope-back"></div>
+
+    <div class="letter">
+        <h2>My Girl 🎂💖</h2>
+
+        <p>
+        Happy Birthday to a truly special friend 🌸✨<br><br>
+
+        Today is all about celebrating the wonderful person you are. Your smile brings happiness, your kindness spreads warmth, and your friendship makes life brighter every day 💖<br><br>
+
+        No matter how many people come and go, some friendships remain precious forever. Thank you for all the laughs, memories, support, and beautiful moments we have shared together 🫶✨<br><br>
+
+        तुझ्या मैत्रीत आपुलकी आहे 🌷<br>
+        तुझ्या हसण्यात आनंद आहे 😊<br>
+        आणि तुझ्यासोबतचे क्षण नेहमीच खास असतात 💕<br><br>
+
+        May your birthday be filled with love, joy, success, and countless beautiful surprises 🎁🎂✨<br><br>
+
+        Keep smiling, keep shining, and never forget how special you are 🌹💫<br><br>
+
+        Happy Birthday once again, My Girl! 🎉🎂💖<br><br>
+
+        With lots of love and best wishes,<br>
+        Your Special Friend ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const text = document.getElementById("text");
+
+envelope.addEventListener("click",()=>{
+    envelope.classList.toggle("open");
+
+    if(envelope.classList.contains("open")){
+        text.innerHTML="Happy Birthday 🎂💖";
+    }else{
+        text.innerHTML="Tap the Envelope 💌";
+    }
+});
+
+// Floating Hearts
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
